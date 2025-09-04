@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Faculty Directory</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="Faculty.CSS" />
+</head>
+
+<body>
+    <header>
+        <h1>Online Faculty Of Computer Science</h1>
+        <h1>Bani-suef National University</h1>
+        <nav>
+            <button onclick="showSection('home')">Home</button>
+            <button onclick="showSection('search')">Search</button>
+            <button onclick="showSection('profile')">Faculty Profile</button>
+            <button onclick="showSection('materials')">Course Materials</button>
+            <button onclick="showSection('studentLogin')">Student Login</button>
+            <button onclick="showSection('adminLogin')">Admin Login</button>
+        </nav>
+    </header>
+
+    <section id="home" class="active">
+        <h2>Welcome!</h2>
+        <p>This is the offical website for the <b>Online Faculty Of Computer Science |Bani-suef National University</p>
+    </section>
+
+    <section id="search">
+        <h2>Search Faculty</h2>
+        <input type="text" placeholder="Search by name, department, or course..." />
+        <button class="submit" onclick="searchFacultyOrCourse()">Search</button>
+        <div class="faculty-card">
+            <h3>Dr. Mohamed Qayed</h3>
+            <p>Department: Computer Science</p>
+            <p>Expertise: AI, Machine Learning</p>
+            <button onclick="showSection('profile')">View Profile</button>
+        </div>
+    </section>
+
+    <section id="profile">
+        <h2>Faculty Profile</h2>
+        <p><strong>The Dean:</strong> Dr. Mohamed Qayed</p>
+        <p><strong>Department:</strong> Computer Science</p>
+        <p><strong>Courses:</strong> Artificial Intelligence, Machine Learning</p>
+        <p><strong>Email:</strong> mohamedqayed@gmail.com</p>
+        <p><strong>Expertise:</strong> AI, Machine Learning</p>
+    </section>
+
+    <section id="materials">
+        <h2>Computer Science Study Materials</h2>
+
+        <div class="faculty-card" id="material-DataStructures">
+            <strong>Data Structures</strong>
+            <p>Credit Hours: 3</p>
+        </div>
+
+        <div class="faculty-card" id="material-Algorithms">
+            <strong>Algorithms</strong>
+            <p>Credit Hours: 3</p>
+        </div>
+
+        <div class="faculty-card" id="material-OperatingSystems">
+            <strong>Operating Systems</strong>
+            <p>Credit Hours: 4</p>
+        </div>
+
+        <div class="faculty-card" id="material-DatabaseSystems">
+            <strong>Database Systems</strong>
+            <p>Credit Hours: 3</p>
+        </div>
+
+        <div class="faculty-card" id="material-ComputerNetworks">
+            <strong>Computer Networks</strong>
+            <p>Credit Hours: 3</p>
+        </div>
+
+        <div class="faculty-card" id="material-SoftwareEngineering">
+            <strong>Software Engineering</strong>
+            <p>Credit Hours: 3</p>
+        </div>
+
+        <div class="faculty-card" id="material-ArtificialIntelligence">
+            <strong>Artificial Intelligence</strong>
+            <p>Credit Hours: 3</p>
+        </div>
+    </section>
+
+
+    <section id="studentLogin">
+        <h2>Student Login</h2>
+        <input type="text" id="studentEmail" placeholder="Email" />
+        <input type="password" id="studentPassword" placeholder="Password" />
+        <button class="submit" onclick="studentLogin()">Login</button>
+        <p id="studentLoginError" style="color:red;"></p>
+    </section>
+
+    <section id="studentProfile">
+        <h2>Student Profile</h2>
+        <p><strong>Name:</strong> Hazem Khamis</p>
+        <p><strong>Email:</strong> hazemkhamis09@gmail.com</p>
+        <p><strong>University:</strong> Beni Suef National University</p>
+        <p><strong>GPA:</strong> 3.1</p>
+        <p><strong>Status:</strong> Logged in</p>
+    </section>
+
+    <section id="adminLogin">
+        <h2>Admin Login</h2>
+        <input type="text" id="adminEmail" placeholder="Email" />
+        <input type="password" id="adminPassword" placeholder="Password" />
+        <button class="submit" onclick="adminLogin()">Login</button>
+        <p id="adminLoginError" style="color:red;"></p>
+    </section>
+
+    <section id="adminDashboard">
+        <h2>Admin Dashboard</h2>
+        <p><strong>Admin:</strong> Khodary</p>
+        <p><strong>Email:</strong> khodary911@gmail.com</p>
+
+        <h3>Add / Update Faculty Member</h3>
+        <input type="text" id="facultyName" placeholder="Name" />
+        <input type="text" id="facultyDept" placeholder="Specialization" />
+        <input type="text" id="facultyExpertise" placeholder="Expertise" />
+        <input type="hidden" id="editingIndex" value="-1" />
+        <button onclick="addOrUpdateFaculty()">Save</button>
+
+        <h3>Search Faculty</h3>
+        <input type="text" id="searchQuery" placeholder="Search by name or dept..." oninput="renderFacultyList()" />
+
+        <h3>Faculty List</h3>
+        <div id="facultyList"></div>
+    </section>
+
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll("section").forEach(s => s.classList.remove("active"));
+            document.getElementById(id).classList.add("active");
+        }
+
+
+        function searchFacultyOrCourse() {
+            const input = document.querySelector('#search input[type="text"]').value.toLowerCase().trim();
+
+            const courseMap = {
+                "data structures": "DataStructures",
+                "algorithms": "Algorithms",
+                "operating systems": "OperatingSystems",
+                "database systems": "DatabaseSystems",
+                "computer networks": "ComputerNetworks",
+                "software engineering": "SoftwareEngineering",
+                "artificial intelligence": "ArtificialIntelligence"
+            };
+
+            const courseKey = Object.keys(courseMap).find(
+                name => name.toLowerCase() === input
+            );
+
+            if (courseKey) {
+                const courseId = "material-" + courseMap[courseKey];
+                showSection("materials");
+
+                setTimeout(() => {
+                    const el = document.getElementById(courseId);
+                    if (el) {
+                        el.scrollIntoView({ behavior: "smooth", block: "center" });
+                        el.style.border = "2px solid #007bff";
+                        setTimeout(() => el.style.border = "", 2000);
+                    }
+                }, 300);
+            } else {
+                alert("No matching course found. Please check your spelling.");
+            }
+        }
+
+
+
+
+        function studentLogin() {
+            const email = document.getElementById("studentEmail").value;
+            const password = document.getElementById("studentPassword").value;
+            const errorMsg = document.getElementById("studentLoginError");
+            if (email === "hazemkhamis09@gmail.com" && password === "123456") {
+                errorMsg.textContent = "";
+                showSection("studentProfile");
+            } else {
+                errorMsg.textContent = "Incorrect email or password.";
+            }
+        }
+
+        function adminLogin() {
+            const email = document.getElementById("adminEmail").value;
+            const password = document.getElementById("adminPassword").value;
+            const errorMsg = document.getElementById("adminLoginError");
+            if (email === "khodary911@gmail.com" && password === "123456") {
+                errorMsg.textContent = "";
+                showSection("adminDashboard");
+            } else {
+                errorMsg.textContent = "Incorrect email or password.";
+            }
+        }
+
+        let facultyData = [];
+
+        function addOrUpdateFaculty() {
+            const name = document.getElementById("facultyName").value;
+            const dept = document.getElementById("facultyDept").value;
+            const expertise = document.getElementById("facultyExpertise").value;
+            const index = document.getElementById("editingIndex").value;
+
+            if (name && dept && expertise) {
+                const newFaculty = { name, dept, expertise };
+                if (index === "-1") {
+                    facultyData.push(newFaculty);
+                } else {
+                    facultyData[index] = newFaculty;
+                    document.getElementById("editingIndex").value = -1;
+                }
+
+                document.getElementById("facultyName").value = "";
+                document.getElementById("facultyDept").value = "";
+                document.getElementById("facultyExpertise").value = "";
+                renderFacultyList();
+            } else {
+                alert("Please fill in all fields.");
+            }
+        }
+
+        function renderFacultyList() {
+            const list = document.getElementById("facultyList");
+            const query = document.getElementById("searchQuery").value.toLowerCase();
+            list.innerHTML = "";
+
+            facultyData
+                .filter(f =>
+                    f.name.toLowerCase().includes(query) ||
+                    f.dept.toLowerCase().includes(query)
+                )
+                .forEach((faculty, index) => {
+                    const div = document.createElement("div");
+                    div.className = "faculty-card";
+                    div.innerHTML = `
+            <strong>Name:</strong> ${faculty.name}<br/>
+            <strong>Dept:</strong> ${faculty.dept}<br/>
+            <strong>Expertise:</strong> ${faculty.expertise}<br/>
+            <button onclick="editFaculty(${index})">Edit</button>
+            <button onclick="deleteFaculty(${index})">Delete</button>
+          `;
+                    list.appendChild(div);
+                });
+        }
+
+        function editFaculty(index) {
+            const f = facultyData[index];
+            document.getElementById("facultyName").value = f.name;
+            document.getElementById("facultyDept").value = f.dept;
+            document.getElementById("facultyExpertise").value = f.expertise;
+            document.getElementById("editingIndex").value = index;
+        }
+
+        function deleteFaculty(index) {
+            if (confirm("Are you sure you want to delete this faculty member?")) {
+                facultyData.splice(index, 1);
+                renderFacultyList();
+            }
+        }
+    </script>
+
+
+    <footer>
+        <div class="footer-container">
+            <p>&copy; 2025 Faculty Directory | All Rights Reserved</p>
+            <p>Contact: <a href="hazemkhamees09@gmail.com">support@faculty-directory.com</a> | 📞 +20
+                1289776484
+                | 📞 +20 1125730155 |📞 +20 1002598770</p>
+            <nav class="footer-nav">
+                <a href="#" onclick="showSection('home')">Home</a>
+                <a href="#" onclick="showSection('search')">Search</a>
+                <a href="#" onclick="showSection('materials')">Study Materials</a>
+                <a href="#" onclick="showSection('adminLogin')">Admin Login</a>
+            </nav>
+        </div>
+    </footer>
+
+
+</body>
+
+</html>
